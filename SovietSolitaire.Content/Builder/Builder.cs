@@ -59,6 +59,8 @@ public class Builder : ContentBuilder
         );
         */
 
+		contentCollection.Include<WildcardRule>("*");
+
 		return contentCollection;
 	}
 }
