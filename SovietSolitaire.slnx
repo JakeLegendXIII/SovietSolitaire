@@ -2,5 +2,6 @@
   <Project Path="SovientSolitaire.Engine/SovietSolitaire.Engine.csproj" Id="0d209eb1-177e-4e83-8efd-cbf919da1669" />
   <Project Path="SovietSolitaire.Content/SovietSolitaire.Content.csproj" Id="7b14048a-fe0f-4ca9-9420-71e929c321af" />
   <Project Path="SovietSolitaire.DesktopGL4/SovietSolitaire.DesktopGL4.csproj" Id="ddd61827-8979-4cd1-8320-353279e5230a" />
+  <Project Path="SovietSolitaire.WebGL2/SovietSolitaire.WebGL2.csproj" Id="0f3e567a-46d6-4ef9-9f86-1c09a215589f" />
   <Project Path="SovietSolitaire/SovietSolitaire.DesktopGL.csproj" />
 </Solution>
