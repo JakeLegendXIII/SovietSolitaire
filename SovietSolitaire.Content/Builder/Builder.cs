@@ -60,9 +60,6 @@ public class Builder : ContentBuilder
         );
         */
 
-		// Small things to consider on Fonts being PNGs
-		// Test Shader
-		// Prep for WebGL migration
 		contentCollection.Include<WildcardRule>("*");
 		contentCollection.Include<WildcardRule>("Fonts/*.png", new TextureImporter(), new FontTextureProcessor());
 
