@@ -9,6 +9,7 @@
     <MonoGamePlatform>WebGL2</MonoGamePlatform>
     <WasmEnableHotReload>false</WasmEnableHotReload>
     <EnableHotReloadInRuntimeConfigDevFile>false</EnableHotReloadInRuntimeConfigDevFile>
+    <DisableBuildCompression>true</DisableBuildCompression>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.Native" Version="3.8.7-preview.1" />
@@ -18,4 +19,34 @@
     <ProjectReference Include="..\SovientSolitaire.Engine\SovietSolitaire.Engine.csproj" />
   </ItemGroup>
   <Import Project="..\SovietSolitaire.Content\BuildContent.targets" />
+  <Target Name="RegisterBuiltContentStaticWebAssets"
+          BeforeTargets="ResolveCoreStaticWebAssets"
+          DependsOnTargets="BuildContent;ResolveStaticWebAssetsConfiguration"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <_BuiltContentFiles Include="$(OutputPath)Content\**\*" />
+      <_BuiltContentCandidate Include="@(_BuiltContentFiles)">
+        <RelativePath>$([System.String]::Copy('Content/%(RecursiveDir)%(Filename)%(Extension)').Replace('\', '/'))</RelativePath>
+      </_BuiltContentCandidate>
+    </ItemGroup>
+    <DefineStaticWebAssets
+      CandidateAssets="@(_BuiltContentCandidate)"
+      SourceType="Computed"
+      SourceId="$(PackageId)"
+      ContentRoot="$(MSBuildProjectDirectory)\$(OutputPath)"
+      BasePath="$(StaticWebAssetBasePath)"
+      AssetKind="All"
+      AssetMode="CurrentProject"
+      AssetRole="Primary"
+      AssetMergeSource="$(StaticWebAssetMergeTarget)">
+      <Output TaskParameter="Assets" ItemName="StaticWebAsset" />
+      <Output TaskParameter="Assets" ItemName="_BuiltContentStaticWebAsset" />
+    </DefineStaticWebAssets>
+    <DefineStaticWebAssetEndpoints
+      CandidateAssets="@(_BuiltContentStaticWebAsset)"
+      ExistingEndpoints="@(StaticWebAssetEndpoint)"
+      ContentTypeMappings="@(StaticWebAssetContentTypeMapping)">
+      <Output TaskParameter="Endpoints" ItemName="StaticWebAssetEndpoint" />
+    </DefineStaticWebAssetEndpoints>
+  </Target>
 </Project>
