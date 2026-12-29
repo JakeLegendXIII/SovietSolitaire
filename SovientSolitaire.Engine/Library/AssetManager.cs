@@ -16,7 +16,7 @@ public static class AssetManager
 
 	public static void Load(ContentManager content)
 	{
-		ArmadaFont = content.Load<SpriteFont>("Fonts/ArmadaBold16");
+		ArmadaFont = content.Load<SpriteFont>("Fonts/ArmadaBold16");		
 		FarawayFont = content.Load<SpriteFont>("Fonts/Faraway16");
 		ClubCards = content.Load<Texture2D>("Sprites/Club_Cards");
 		DiamondCards = content.Load<Texture2D>("Sprites/Diamond_Cards");

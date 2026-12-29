@@ -33,4 +33,5 @@
     <ProjectReference Include="..\SovientSolitaire.Engine\SovietSolitaire.Engine.csproj" />
     <ProjectReference Include="..\SovietSolitaire.Content\SovietSolitaire.Content.csproj" />
   </ItemGroup>
+  <Import Project="..\SovietSolitaire.Content\BuildContent.targets" />
 </Project>
