@@ -1,2 +1,2 @@
-﻿using var game = new SovietSolitaire.DesktopGL4.Game1();
+﻿using var game = new SovietSolitaire.Engine.MainGame();
 game.Run();

@@ -8,6 +8,7 @@
 /// </remarks>
 
 using Microsoft.Xna.Framework.Content.Pipeline;
+using Microsoft.Xna.Framework.Content.Pipeline.Processors;
 using MonoGame.Framework.Content.Pipeline.Builder;
 
 var contentCollectionArgs = new ContentBuilderParams()
@@ -63,6 +64,7 @@ public class Builder : ContentBuilder
 		// Test Shader
 		// Prep for WebGL migration
 		contentCollection.Include<WildcardRule>("*");
+		contentCollection.Include<WildcardRule>("Fonts/*.png", new TextureImporter(), new FontTextureProcessor());
 
 		return contentCollection;
 	}
