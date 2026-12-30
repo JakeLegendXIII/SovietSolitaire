@@ -20,7 +20,7 @@ public class EntityManager : IGameEntity
 	private const int CardsPerSuit = 10; // First card is blank can be used for back of deck or flipped cards for now
 	private const float DealDuration = 0.18f;
 	private const float DealSoundTriggerProgress = 0.85f;
-	private const float CardPlaceVolume = 0.7f;
+	private const float CardPlaceVolume = 0.5f;
 	private const int PlayAreaBorderThickness = 6;
 	private const int PlayAreaInnerPadding = 6;
 	private const int PlayAreaBottomMargin = 8;
