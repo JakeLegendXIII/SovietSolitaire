@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Input;
 using SovietSolitaire.Engine.Entities;
 using SovietSolitaire.Engine.Input;
 using SovietSolitaire.Engine.Library;
+using SovietSolitaire.Engine.Sound;
 using System;
 
 namespace SovietSolitaire.Engine;
@@ -29,6 +30,8 @@ public class MainGame : Game
 	private ResetDialog _resetDialog;
 	private RulesButton _rulesButton;
 	private RulesDialog _rulesDialog;
+	private SettingsButton _settingsButton;
+	private SettingsDialog _settingsDialog;
 	private WinDialog _winDialog;
 
 	public MainGame()
@@ -63,10 +66,13 @@ public class MainGame : Game
 		_spriteBatch = new SpriteBatch(GraphicsDevice);
 
 		AssetManager.Load(Content);
+		AudioSettings.ApplyMusicSettings();
 		_resetButton = new ResetButton(new Point(20, 20));
 		_resetDialog = new ResetDialog(new Point(_nativeWidth, _nativeHeight));
 		_rulesButton = new RulesButton(new Point(225, 20));
 		_rulesDialog = new RulesDialog(new Point(_nativeWidth, _nativeHeight));
+		_settingsButton = new SettingsButton(new Point(430, 20));
+		_settingsDialog = new SettingsDialog(new Point(_nativeWidth, _nativeHeight));
 		_winDialog = new WinDialog(new Point(_nativeWidth, _nativeHeight));
 	}
 
@@ -100,6 +106,15 @@ public class MainGame : Game
 			return;
 		}
 
+		if (_settingsDialog.IsOpen)
+		{
+			if (backPressed)
+				_settingsDialog.Close();
+			else
+				_settingsDialog.Update(gameTime);
+			return;
+		}
+
 		if (_winDialog.IsOpen)
 		{
 			if (_winDialog.Update())
@@ -117,6 +132,8 @@ public class MainGame : Game
 			_resetDialog.Show();
 		else if (_rulesButton.Update())
 			_rulesDialog.Show();
+		else if (_settingsButton.Update())
+			_settingsDialog.Show();
 		else
 			_entityManager.Update(gameTime);
 
@@ -142,7 +159,9 @@ public class MainGame : Game
 		_entityManager.Draw(_spriteBatch);
 		_resetButton.Draw(_spriteBatch);
 		_rulesButton.Draw(_spriteBatch);
+		_settingsButton.Draw(_spriteBatch);
 		_rulesDialog.Draw(_spriteBatch);
+		_settingsDialog.Draw(_spriteBatch);
 		_resetDialog.Draw(_spriteBatch);
 		_winDialog.Draw(_spriteBatch);
 

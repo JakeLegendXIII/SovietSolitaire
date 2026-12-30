@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using SovietSolitaire.Engine.Graphics;
 using SovietSolitaire.Engine.Input;
 using SovietSolitaire.Engine.Library;
+using SovietSolitaire.Engine.Sound;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,6 @@ public class EntityManager : IGameEntity
 	private const int CardsPerSuit = 10; // First card is blank can be used for back of deck or flipped cards for now
 	private const float DealDuration = 0.18f;
 	private const float DealSoundTriggerProgress = 0.85f;
-	private const float CardPlaceVolume = 0.5f;
 	private const int PlayAreaBorderThickness = 6;
 	private const int PlayAreaInnerPadding = 6;
 	private const int PlayAreaBottomMargin = 8;
@@ -174,7 +174,7 @@ public class EntityManager : IGameEntity
 
 		if (royalSetCompleted)
 		{
-			AssetManager.ConfirmationSound?.Play(CardPlaceVolume, 0f, 0f);
+			AudioSettings.PlaySfx(AssetManager.ConfirmationSound);
 		}
 
 		HasWon = _holdingCard is null
@@ -333,7 +333,7 @@ public class EntityManager : IGameEntity
 		SoundEffect[] sounds = AssetManager.CardPlaceSounds;
 		if (sounds is { Length: > 0 })
 		{
-			sounds[Random.Shared.Next(sounds.Length)].Play(CardPlaceVolume, 0f, 0f);
+			AudioSettings.PlaySfx(sounds[Random.Shared.Next(sounds.Length)]);
 		}
 	}
 

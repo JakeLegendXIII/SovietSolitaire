@@ -14,7 +14,10 @@ public class SoundManager : IGameEntity
 
 	public void Update(GameTime gameTime)
 	{
-
+		if (_soundtracks.Count > 0 && _soundtrackIndex >= 0 && _soundtrackIndex < _soundtracks.Count)
+		{
+			_soundtracks[_soundtrackIndex].Volume = AudioSettings.EffectiveMusicVolume;
+		}
 	}
 
 	public void Draw(SpriteBatch spriteBatch)
@@ -42,6 +45,7 @@ public class SoundManager : IGameEntity
 
 		if (currentTrack.State == SoundState.Stopped)
 		{
+			nextTrack.Volume = AudioSettings.EffectiveMusicVolume;
 			nextTrack.Play();
 			_soundtrackIndex++;
 
