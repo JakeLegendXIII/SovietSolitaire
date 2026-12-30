@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using SovietSolitaire.Engine.Graphics;
 using SovietSolitaire.Engine.Input;
@@ -189,6 +190,7 @@ public class EntityManager : IGameEntity
 		while (IsDealing && _dealElapsed >= DealDuration)
 		{
 			_slots[_nextDealIndex % SlotCount].AddCard(_dealOrder[_nextDealIndex]);
+			PlayCardPlaceSound();
 			_nextDealIndex++;
 			_dealElapsed -= DealDuration;
 		}
@@ -272,8 +274,10 @@ public class EntityManager : IGameEntity
 			}
 		}
 
+		bool moveCompleted;
 		if (moveToHoldingSlot || destination is null)
 		{
+			moveCompleted = _dragSource is not null;
 			_holdingCard = _draggedCards[0];
 			Rectangle slotBounds = _deck.Bounds;
 			Point cardSize = _holdingCard.Bounds.Size;
@@ -284,13 +288,29 @@ public class EntityManager : IGameEntity
 		}
 		else
 		{
+			moveCompleted = destination != _dragSource;
 			foreach (var card in _draggedCards)
 			{
 				destination.AddCard(card);
 			}
 		}
+
+		if (moveCompleted)
+		{
+			PlayCardPlaceSound();
+		}
+
 		_draggedCards = null;
 		_dragSource = null;
+	}
+
+	private static void PlayCardPlaceSound()
+	{
+		SoundEffect[] sounds = AssetManager.CardPlaceSounds;
+		if (sounds is { Length: > 0 })
+		{
+			sounds[Random.Shared.Next(sounds.Length)].Play();
+		}
 	}
 
 	private void CreateCardDeck()

@@ -62,6 +62,7 @@ public class Builder : ContentBuilder
 
 		contentCollection.Include<WildcardRule>("*");
 		contentCollection.Include<WildcardRule>("Fonts/*.png", new TextureImporter(), new FontTextureProcessor());
+		contentCollection.Include<WildcardRule>("SFX/*.ogg", new OggImporter(), new SoundEffectProcessor());
 
 		return contentCollection;
 	}

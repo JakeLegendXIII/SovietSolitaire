@@ -41,28 +41,28 @@
 
 #begin SFX/card-place-1.ogg
 /importer:OggImporter
-/processor:SongProcessor
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.7.0
 /build:SFX/card-place-1.ogg
 
 #begin SFX/card-place-2.ogg
 /importer:OggImporter
-/processor:SongProcessor
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.7.0
 /build:SFX/card-place-2.ogg
 
 #begin SFX/card-place-3.ogg
 /importer:OggImporter
-/processor:SongProcessor
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.7.0
 /build:SFX/card-place-3.ogg
 
 #begin SFX/card-place-4.ogg
 /importer:OggImporter
-/processor:SongProcessor
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.7.0
 /build:SFX/card-place-4.ogg

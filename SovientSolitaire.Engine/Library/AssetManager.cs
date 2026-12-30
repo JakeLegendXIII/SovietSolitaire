@@ -1,4 +1,5 @@
-﻿using Microsoft.Xna.Framework.Content;
+﻿using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace SovietSolitaire.Engine.Library;
@@ -14,6 +15,7 @@ public static class AssetManager
 	public static Texture2D ButtonUI { get; private set; }
 	public static Texture2D ConfirmationBanner { get; private set; }
 	public static Texture2D TableClothBackgroundPanel { get; private set; }
+	public static SoundEffect[] CardPlaceSounds { get; private set; }
 
 	public static void Load(ContentManager content)
 	{
@@ -26,5 +28,12 @@ public static class AssetManager
 		ButtonUI = content.Load<Texture2D>("UI/MenuButton");
 		ConfirmationBanner = content.Load<Texture2D>("UI/ConfirmationBanner");
 		TableClothBackgroundPanel = content.Load<Texture2D>("Sprites/TableClothBackground");
+		CardPlaceSounds =
+		[
+			content.Load<SoundEffect>("SFX/card-place-1"),
+			content.Load<SoundEffect>("SFX/card-place-2"),
+			content.Load<SoundEffect>("SFX/card-place-3"),
+			content.Load<SoundEffect>("SFX/card-place-4")
+		];
 	}
 }
