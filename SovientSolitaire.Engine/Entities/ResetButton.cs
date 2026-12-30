@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SovietSolitaire.Engine.Input;
 using SovietSolitaire.Engine.Library;
+using System;
 
 namespace SovietSolitaire.Engine.Entities;
 
@@ -22,7 +23,10 @@ public class ResetButton : IGameEntity
         _texture = AssetManager.ButtonUI;
         _font = AssetManager.ArmadaFont;
         Bounds = new Rectangle(position.X, position.Y, _texture.Width, _texture.Height);
-        _textPosition = Bounds.Center.ToVector2() - _font.MeasureString(Label) / 2;
+        Vector2 textSize = _font.MeasureString(Label);
+        _textPosition = new Vector2(
+            MathF.Floor(Bounds.Center.X - textSize.X / 2),
+            MathF.Floor(Bounds.Center.Y - textSize.Y / 2));
     }
 
     public void Update(GameTime gameTime) { }

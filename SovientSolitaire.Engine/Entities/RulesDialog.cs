@@ -59,7 +59,10 @@ public class RulesDialog : IGameEntity
         _bodyPosition = new Vector2(Bounds.Left + Padding, _titlePosition.Y + titleSize.Y + Gap);
         CloseButtonBounds = new Rectangle(Bounds.Center.X - _buttonTexture.Width / 2,
             Bounds.Bottom - Padding - _buttonTexture.Height, _buttonTexture.Width, _buttonTexture.Height);
-        _closeLabelPosition = CloseButtonBounds.Center.ToVector2() - _font.MeasureString(CloseLabel) / 2;
+        Vector2 closeLabelSize = _font.MeasureString(CloseLabel);
+        _closeLabelPosition = new Vector2(
+            MathF.Floor(CloseButtonBounds.Center.X - closeLabelSize.X / 2),
+            MathF.Floor(CloseButtonBounds.Center.Y - closeLabelSize.Y / 2));
     }
 
     public void Show()

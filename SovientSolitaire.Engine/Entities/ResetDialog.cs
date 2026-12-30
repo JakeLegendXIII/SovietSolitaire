@@ -50,9 +50,9 @@ public class ResetDialog : IGameEntity
 
 		Vector2 titleSize = _font.MeasureString(Title);
 		Vector2 messageSize = _font.MeasureString(Message);
-		_titlePosition = new Vector2(Bounds.Center.X - titleSize.X / 2, Bounds.Top + Padding);
-		_messagePosition = new Vector2(Bounds.Center.X - messageSize.X / 2,
-			_titlePosition.Y + titleSize.Y + 20);
+		_titlePosition = new Vector2(MathF.Floor(Bounds.Center.X - titleSize.X / 2), Bounds.Top + Padding);
+		_messagePosition = new Vector2(MathF.Floor(Bounds.Center.X - messageSize.X / 2),
+			MathF.Floor(_titlePosition.Y + titleSize.Y + 20));
 
 		int buttonsWidth = _buttonTexture.Width * 2 + ButtonGap;
 		int buttonY = Bounds.Bottom - Padding - _buttonTexture.Height;
@@ -62,10 +62,14 @@ public class ResetDialog : IGameEntity
 		CancelButtonBounds = new Rectangle(
 			ConfirmButtonBounds.Right + ButtonGap, buttonY, _buttonTexture.Width, _buttonTexture.Height);
 
-		_confirmLabelPosition = ConfirmButtonBounds.Center.ToVector2()
-			- _font.MeasureString(ConfirmLabel) / 2;
-		_cancelLabelPosition = CancelButtonBounds.Center.ToVector2()
-			- _font.MeasureString(CancelLabel) / 2;
+		Vector2 confirmSize = _font.MeasureString(ConfirmLabel);
+		Vector2 cancelSize = _font.MeasureString(CancelLabel);
+		_confirmLabelPosition = new Vector2(
+			MathF.Floor(ConfirmButtonBounds.Center.X - confirmSize.X / 2),
+			MathF.Floor(ConfirmButtonBounds.Center.Y - confirmSize.Y / 2));
+		_cancelLabelPosition = new Vector2(
+			MathF.Floor(CancelButtonBounds.Center.X - cancelSize.X / 2),
+			MathF.Floor(CancelButtonBounds.Center.Y - cancelSize.Y / 2));
 	}
 
 	public void Show()

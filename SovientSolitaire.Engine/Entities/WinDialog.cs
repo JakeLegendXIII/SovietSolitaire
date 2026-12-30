@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SovietSolitaire.Engine.Input;
 using SovietSolitaire.Engine.Library;
+using System;
 
 namespace SovietSolitaire.Engine.Entities;
 
@@ -32,10 +33,13 @@ public class WinDialog : IGameEntity
 		_font = AssetManager.FarawayFont;
 
 		Bounds = new Rectangle((viewportSize.X - Width) / 2, (viewportSize.Y - Height) / 2, Width, Height);
-		_titlePosition = new Vector2(Bounds.Center.X - _font.MeasureString(Title).X / 2, Bounds.Top + Padding);
+		_titlePosition = new Vector2(MathF.Floor(Bounds.Center.X - _font.MeasureString(Title).X / 2), Bounds.Top + Padding);
 		ResetButtonBounds = new Rectangle(Bounds.Center.X - _buttonTexture.Width / 2,
 			Bounds.Bottom - Padding - _buttonTexture.Height, _buttonTexture.Width, _buttonTexture.Height);
-		_resetLabelPosition = ResetButtonBounds.Center.ToVector2() - _font.MeasureString(ResetLabel) / 2;
+		Vector2 resetLabelSize = _font.MeasureString(ResetLabel);
+		_resetLabelPosition = new Vector2(
+			MathF.Floor(ResetButtonBounds.Center.X - resetLabelSize.X / 2),
+			MathF.Floor(ResetButtonBounds.Center.Y - resetLabelSize.Y / 2));
 	}
 
 	public void Show()
