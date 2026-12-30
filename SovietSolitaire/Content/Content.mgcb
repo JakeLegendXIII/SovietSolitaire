@@ -39,6 +39,13 @@
 /processorParam:Version=3.8.5.1
 /build:Fonts/Faraway16.png
 
+#begin Music/ChordsJam2.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:Music/ChordsJam2.wav
+
 #begin SFX/card-place-1.ogg
 /importer:OggImporter
 /processor:SoundEffectProcessor

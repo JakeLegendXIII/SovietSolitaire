@@ -25,4 +25,7 @@
     <PackageReference Include="MonoGame.Library.Assimp" Version="6.0.5.1" />
     <PackageReference Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Assets\Muisc\" />
+  </ItemGroup>
 </Project>
