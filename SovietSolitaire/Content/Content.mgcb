@@ -39,6 +39,34 @@
 /processorParam:Version=3.8.5.1
 /build:Fonts/Faraway16.png
 
+#begin SFX/card-place-1.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:SFX/card-place-1.ogg
+
+#begin SFX/card-place-2.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:SFX/card-place-2.ogg
+
+#begin SFX/card-place-3.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:SFX/card-place-3.ogg
+
+#begin SFX/card-place-4.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:SFX/card-place-4.ogg
+
 #begin Sprites/Club_Cards.png
 /importer:TextureImporter
 /processor:TextureProcessor
