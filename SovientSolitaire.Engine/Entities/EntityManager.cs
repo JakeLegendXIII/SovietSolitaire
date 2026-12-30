@@ -163,9 +163,18 @@ public class EntityManager : IGameEntity
 		if (IsDealing || _draggedCards is not null)
 			return;
 
+		bool royalSetCompleted = false;
 		foreach (var slot in _slots)
 		{
-			slot.CompleteRoyalSet();
+			if (slot.CompleteRoyalSet())
+			{
+				royalSetCompleted = true;
+			}
+		}
+
+		if (royalSetCompleted)
+		{
+			AssetManager.ConfirmationSound?.Play(CardPlaceVolume, 0f, 0f);
 		}
 
 		HasWon = _holdingCard is null

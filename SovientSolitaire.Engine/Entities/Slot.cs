@@ -72,14 +72,16 @@ public class Slot : IGameEntity
 		_cards.Add(card);
 	}
 
-	public void CompleteRoyalSet()
+	public bool CompleteRoyalSet()
 	{
 		if (IsRoyalSetComplete || _cards.Count != 4)
-			return;
+			return false;
 
 		IsRoyalSetComplete = _cards.All(card => card.Suit == _cards[0].Suit
 			&& card.Value is "Ace" or "Jack" or "Queen" or "King")
 			&& _cards.Select(card => card.Value).Distinct().Count() == 4;
+
+		return IsRoyalSetComplete;
 	}
 
 	public List<Card> TakeRunAt(Point position)

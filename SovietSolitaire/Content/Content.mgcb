@@ -69,7 +69,7 @@
 
 #begin SFX/confirmation_003.ogg
 /importer:OggImporter
-/processor:SongProcessor
+/processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /processorParam:Version=3.8.7.0
 /build:SFX/confirmation_003.ogg

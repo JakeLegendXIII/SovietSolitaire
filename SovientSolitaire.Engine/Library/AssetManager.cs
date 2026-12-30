@@ -16,6 +16,7 @@ public static class AssetManager
 	public static Texture2D ConfirmationBanner { get; private set; }
 	public static Texture2D TableClothBackgroundPanel { get; private set; }
 	public static SoundEffect[] CardPlaceSounds { get; private set; }
+	public static SoundEffect ConfirmationSound { get; private set; }
 
 	public static void Load(ContentManager content)
 	{
@@ -35,5 +36,6 @@ public static class AssetManager
 			content.Load<SoundEffect>("SFX/card-place-3"),
 			content.Load<SoundEffect>("SFX/card-place-4")
 		];
+		ConfirmationSound = content.Load<SoundEffect>("SFX/confirmation_003");
 	}
 }
