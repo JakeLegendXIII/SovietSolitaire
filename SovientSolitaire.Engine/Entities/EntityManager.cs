@@ -19,6 +19,7 @@ public class EntityManager : IGameEntity
 	private const int SlotPadding = 10;
 	private const int CardsPerSuit = 10; // First card is blank can be used for back of deck or flipped cards for now
 	private const float DealDuration = 0.18f;
+	private const float CardPlaceVolume = 0.7f;
 	private const int PlayAreaBorderThickness = 6;
 	private const int PlayAreaInnerPadding = 6;
 	private const int PlayAreaBottomMargin = 8;
@@ -309,7 +310,7 @@ public class EntityManager : IGameEntity
 		SoundEffect[] sounds = AssetManager.CardPlaceSounds;
 		if (sounds is { Length: > 0 })
 		{
-			sounds[Random.Shared.Next(sounds.Length)].Play();
+			sounds[Random.Shared.Next(sounds.Length)].Play(CardPlaceVolume, 0f, 0f);
 		}
 	}
 
