@@ -25,6 +25,6 @@ public static class AssetManager
 		SpadeCards = content.Load<Texture2D>("Sprites/Spade_Cards");
 		ButtonUI = content.Load<Texture2D>("UI/MenuButton");
 		ConfirmationBanner = content.Load<Texture2D>("UI/ConfirmationBanner");
-		TableClothBackgroundPanel = content.Load<Texture2D>("Sprite/TableClothBackground");
+		TableClothBackgroundPanel = content.Load<Texture2D>("Sprites/TableClothBackground");
 	}
 }

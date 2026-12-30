@@ -129,15 +129,16 @@ public class MainGame : Game
 
 	protected override void Draw(GameTime gameTime)
 	{
-		GraphicsDevice.Clear(Color.CornflowerBlue);
+		GraphicsDevice.Clear(Color.Black);
 
 		// Add RenterTarget2D to allow screen resizing
 		GraphicsDevice.SetRenderTarget(_renderTarget);
 
-		GraphicsDevice.Clear(Color.CornflowerBlue);
+		GraphicsDevice.Clear(Color.Black);
 
 		_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 
+		DrawBackground();
 		_entityManager.Draw(_spriteBatch);
 		_resetButton.Draw(_spriteBatch);
 		_rulesButton.Draw(_spriteBatch);
@@ -154,6 +155,18 @@ public class MainGame : Game
 		_spriteBatch.End();
 
 		base.Draw(gameTime);
+	}
+
+	private void DrawBackground()
+	{
+		Texture2D panel = AssetManager.TableClothBackgroundPanel;
+		for (int y = 0; y < _nativeHeight; y += panel.Height)
+		{
+			for (int x = 0; x < _nativeWidth; x += panel.Width)
+			{
+				_spriteBatch.Draw(panel, new Vector2(x, y), Color.White);
+			}
+		}
 	}
 
 	private void ResetHand()

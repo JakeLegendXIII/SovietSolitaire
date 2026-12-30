@@ -11,7 +11,7 @@ namespace SovietSolitaire.Engine.Entities;
 public class Slot : IGameEntity
 {
 	private const int CardHeight = 165;
-	private const int LineWidth = 2;
+	internal const int LineWidth = 2;
 	private const int StackOffset = 32;
 
 	private Point _position;

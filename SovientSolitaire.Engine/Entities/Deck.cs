@@ -11,7 +11,7 @@ public class Deck : IGameEntity
 	private const int CardHeight = 250;
 	private const int CardX = 1057;
 	private const int CardY = 10;
-	private const int LineWidth = 2;
+	internal const int LineWidth = 2;
 
 	public Rectangle Bounds => new Rectangle(CardX, CardY, CardWidth, CardHeight);
 

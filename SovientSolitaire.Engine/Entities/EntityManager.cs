@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SovietSolitaire.Engine.Graphics;
 using SovietSolitaire.Engine.Input;
 using SovietSolitaire.Engine.Library;
 using System;
@@ -17,10 +18,18 @@ public class EntityManager : IGameEntity
 	private const int SlotPadding = 10;
 	private const int CardsPerSuit = 10; // First card is blank can be used for back of deck or flipped cards for now
 	private const float DealDuration = 0.18f;
+	private const int PlayAreaBorderThickness = 6;
+	private const int PlayAreaInnerPadding = 6;
+	private const int PlayAreaBottomMargin = 8;
+
+	private static readonly Color PlayAreaOuterColor = new Color(88, 88, 88);
+	private static readonly Color PlayAreaInnerColor = new Color(136, 136, 136);
 
 	private List<Slot> _slots;
 	private List<Card> _cards;
 	private Deck _deck;
+	private Rectangle _deckBackgroundBounds;
+	private Rectangle _playAreaBackgroundBounds;
 	private Card[] _dealOrder;
 	private int _nextDealIndex;
 	private float _dealElapsed;
@@ -46,7 +55,7 @@ public class EntityManager : IGameEntity
 		int availableWidth = ScreenWidth - (2 * SideMargin);
 		int totalPadding = SlotPadding * (SlotCount - 1);
 		int cardWidth = (availableWidth - totalPadding) / SlotCount;
-		
+
 		int startX = SideMargin;
 		int slotY = (ScreenHeight / 2) - 100;
 
@@ -56,11 +65,47 @@ public class EntityManager : IGameEntity
 			_slots.Add(new Slot(new Point(slotX, slotY), cardWidth));
 		}
 
+		InitializePlayAreaBackgrounds();
 		CreateCardDeck();
+	}
+
+	private void InitializePlayAreaBackgrounds()
+	{
+		Rectangle deckBounds = _deck.Bounds;
+		_deckBackgroundBounds = new Rectangle(
+			deckBounds.X - PlayAreaBorderThickness,
+			deckBounds.Y - PlayAreaBorderThickness,
+			deckBounds.Width + Deck.LineWidth + (PlayAreaBorderThickness * 2),
+			deckBounds.Height + Deck.LineWidth + (PlayAreaBorderThickness * 2));
+
+		int totalSlotPadding = PlayAreaBorderThickness + PlayAreaInnerPadding;
+		int slotsLeft = _slots[0].Bounds.Left;
+		int slotsRight = _slots[^1].Bounds.Right + Slot.LineWidth;
+		int slotsTop = _slots[0].Bounds.Top;
+		int areaTop = slotsTop - totalSlotPadding;
+
+		_playAreaBackgroundBounds = new Rectangle(
+			slotsLeft - totalSlotPadding,
+			areaTop,
+			(slotsRight - slotsLeft) + (totalSlotPadding * 2),
+			ScreenHeight - PlayAreaBottomMargin - areaTop);
 	}
 
 	public void Draw(SpriteBatch spriteBatch)
 	{
+		RectangleSprite.DrawLayeredRectangle(
+			spriteBatch,
+			_deckBackgroundBounds,
+			PlayAreaOuterColor,
+			PlayAreaInnerColor,
+			PlayAreaBorderThickness);
+		RectangleSprite.DrawLayeredRectangle(
+			spriteBatch,
+			_playAreaBackgroundBounds,
+			PlayAreaOuterColor,
+			PlayAreaInnerColor,
+			PlayAreaBorderThickness);
+
 		_deck.Draw(spriteBatch);
 		_holdingCard?.Draw(spriteBatch);
 		if (IsDealing && _nextDealIndex + 1 < _dealOrder.Length)
