@@ -67,6 +67,13 @@
 /processorParam:Version=3.8.7.0
 /build:SFX/card-place-4.ogg
 
+#begin SFX/confirmation_003.ogg
+/importer:OggImporter
+/processor:SongProcessor
+/processorParam:Quality=Best
+/processorParam:Version=3.8.7.0
+/build:SFX/confirmation_003.ogg
+
 #begin Sprites/Club_Cards.png
 /importer:TextureImporter
 /processor:TextureProcessor
