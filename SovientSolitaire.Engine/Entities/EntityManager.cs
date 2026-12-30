@@ -19,6 +19,7 @@ public class EntityManager : IGameEntity
 	private const int SlotPadding = 10;
 	private const int CardsPerSuit = 10; // First card is blank can be used for back of deck or flipped cards for now
 	private const float DealDuration = 0.18f;
+	private const float DealSoundTriggerProgress = 0.85f;
 	private const float CardPlaceVolume = 0.7f;
 	private const int PlayAreaBorderThickness = 6;
 	private const int PlayAreaInnerPadding = 6;
@@ -35,6 +36,7 @@ public class EntityManager : IGameEntity
 	private Card[] _dealOrder;
 	private int _nextDealIndex;
 	private float _dealElapsed;
+	private bool _dealSoundPlayed;
 	private List<Card> _draggedCards;
 	private Card _holdingCard;
 	private Slot _dragSource;
@@ -178,6 +180,7 @@ public class EntityManager : IGameEntity
 		Random.Shared.Shuffle(_dealOrder);
 		_nextDealIndex = 0;
 		_dealElapsed = 0;
+		_dealSoundPlayed = false;
 
 		foreach (var card in _dealOrder)
 		{
@@ -190,18 +193,29 @@ public class EntityManager : IGameEntity
 		_dealElapsed += (float)gameTime.ElapsedGameTime.TotalSeconds;
 		while (IsDealing && _dealElapsed >= DealDuration)
 		{
+			if (!_dealSoundPlayed)
+			{
+				PlayCardPlaceSound();
+			}
+
 			_slots[_nextDealIndex % SlotCount].AddCard(_dealOrder[_nextDealIndex]);
-			PlayCardPlaceSound();
 			_nextDealIndex++;
 			_dealElapsed -= DealDuration;
+			_dealSoundPlayed = false;
 		}
 
 		if (!IsDealing)
 			return;
 
+		float progress = _dealElapsed / DealDuration;
+		if (!_dealSoundPlayed && progress >= DealSoundTriggerProgress)
+		{
+			PlayCardPlaceSound();
+			_dealSoundPlayed = true;
+		}
+
 		Rectangle start = _deck.Bounds;
 		Rectangle target = _slots[_nextDealIndex % SlotCount].GetNextCardBounds();
-		float progress = _dealElapsed / DealDuration;
 		progress = progress * progress * (3 - 2 * progress);
 		_dealOrder[_nextDealIndex].Bounds = new Rectangle(
 			(int)MathHelper.Lerp(start.X, target.X, progress),
