@@ -13,6 +13,7 @@ public static class AssetManager
 	public static Texture2D SpadeCards { get; private set; }
 	public static Texture2D ButtonUI { get; private set; }
 	public static Texture2D ConfirmationBanner { get; private set; }
+	public static Texture2D TableClothBackgroundPanel { get; private set; }
 
 	public static void Load(ContentManager content)
 	{
@@ -24,5 +25,6 @@ public static class AssetManager
 		SpadeCards = content.Load<Texture2D>("Sprites/Spade_Cards");
 		ButtonUI = content.Load<Texture2D>("UI/MenuButton");
 		ConfirmationBanner = content.Load<Texture2D>("UI/ConfirmationBanner");
+		TableClothBackgroundPanel = content.Load<Texture2D>("Sprite/TableClothBackground");
 	}
 }
