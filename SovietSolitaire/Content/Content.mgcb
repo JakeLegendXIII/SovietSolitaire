@@ -77,7 +77,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
+/processorParam:Version=3.8.7.0
 /build:Sprites/Club_Cards.png
 
 #begin Sprites/Diamond_Cards.png
@@ -90,7 +90,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
+/processorParam:Version=3.8.7.0
 /build:Sprites/Diamond_Cards.png
 
 #begin Sprites/Heart_Cards.png
@@ -103,7 +103,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
+/processorParam:Version=3.8.7.0
 /build:Sprites/Heart_Cards.png
 
 #begin Sprites/Spade_Cards.png
@@ -116,7 +116,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/processorParam:Version=3.8.5.1
+/processorParam:Version=3.8.7.0
 /build:Sprites/Spade_Cards.png
 
 #begin Sprites/TableClothBackground.png
