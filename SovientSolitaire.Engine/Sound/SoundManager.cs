@@ -14,7 +14,19 @@ public class SoundManager : IGameEntity
 
 	public void Update(GameTime gameTime)
 	{
-		if (_soundtracks.Count > 0 && _soundtrackIndex >= 0 && _soundtrackIndex < _soundtracks.Count)
+		if (_soundtracks.Count <= 0)
+		{
+			return;
+		}
+
+		if (AudioSettings.IsMusicDisabled)
+		{
+			StopSoundtrack();
+			return;
+		}
+
+		PlaySoundtrack();
+		if (_soundtrackIndex >= 0 && _soundtrackIndex < _soundtracks.Count)
 		{
 			_soundtracks[_soundtrackIndex].Volume = AudioSettings.EffectiveMusicVolume;
 		}
@@ -27,7 +39,8 @@ public class SoundManager : IGameEntity
 
 	public void SetSoundtrack(List<SoundEffectInstance> tracks)
 	{
-		_soundtracks = tracks;
+		StopSoundtrack();
+		_soundtracks = tracks ?? new List<SoundEffectInstance>();
 		_soundtrackIndex = _soundtracks.Count - 1;
 	}
 
@@ -35,7 +48,7 @@ public class SoundManager : IGameEntity
 	{
 		var nbTracks = _soundtracks.Count;
 
-		if (nbTracks <= 0)
+		if (nbTracks <= 0 || AudioSettings.IsMusicDisabled)
 		{
 			return;
 		}
@@ -45,14 +58,15 @@ public class SoundManager : IGameEntity
 
 		if (currentTrack.State == SoundState.Stopped)
 		{
+			bool shouldLoop = nbTracks == 1;
+			if (nextTrack.State == SoundState.Stopped && nextTrack.IsLooped != shouldLoop)
+			{
+				nextTrack.IsLooped = shouldLoop;
+			}
+
 			nextTrack.Volume = AudioSettings.EffectiveMusicVolume;
 			nextTrack.Play();
-			_soundtrackIndex++;
-
-			if (_soundtrackIndex >= _soundtracks.Count)
-			{
-				_soundtrackIndex = 0;
-			}
+			_soundtrackIndex = (_soundtrackIndex + 1) % nbTracks;
 		}
 	}
 
@@ -60,15 +74,14 @@ public class SoundManager : IGameEntity
 	{
 		var nbTracks = _soundtracks.Count;
 
-		if (nbTracks <= 0)
+		if (nbTracks <= 0 || _soundtrackIndex < 0 || _soundtrackIndex >= nbTracks)
 		{
 			return;
 		}
 
 		var currentTrack = _soundtracks[_soundtrackIndex];
-		var nextTrack = _soundtracks[(_soundtrackIndex + 1) % nbTracks];
 
-		if (currentTrack.State == SoundState.Playing)
+		if (currentTrack.State != SoundState.Stopped)
 		{
 			currentTrack.Stop();
 		}

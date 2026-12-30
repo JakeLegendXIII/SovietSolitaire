@@ -26,6 +26,7 @@ public class MainGame : Game
 	int _height = 0;
 
 	EntityManager _entityManager;
+	private SoundManager _soundManager;
 	private ResetButton _resetButton;
 	private ResetDialog _resetDialog;
 	private RulesButton _rulesButton;
@@ -67,6 +68,9 @@ public class MainGame : Game
 
 		AssetManager.Load(Content);
 		AudioSettings.ApplyMusicSettings();
+		_soundManager = new SoundManager();
+		_soundManager.SetSoundtrack([AssetManager.ChordJam2]);
+		_soundManager.PlaySoundtrack();
 		_resetButton = new ResetButton(new Point(20, 20));
 		_resetDialog = new ResetDialog(new Point(_nativeWidth, _nativeHeight));
 		_rulesButton = new RulesButton(new Point(225, 20));
@@ -80,6 +84,7 @@ public class MainGame : Game
 	{
 		InputManager.Update(_renderDestination, _scale, IsActive);
 		UpdateGameState(gameTime);
+		_soundManager.Update(gameTime);
 		base.Update(gameTime);
 	}
 
