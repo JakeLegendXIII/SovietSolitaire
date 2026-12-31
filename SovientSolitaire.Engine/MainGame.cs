@@ -33,6 +33,8 @@ public class MainGame : Game
 	private RulesDialog _rulesDialog;
 	private SettingsButton _settingsButton;
 	private SettingsDialog _settingsDialog;
+	private CreditsButton _creditsButton;
+	private CreditsDialog _creditsDialog;
 	private WinDialog _winDialog;
 
 	public MainGame()
@@ -77,6 +79,8 @@ public class MainGame : Game
 		_rulesDialog = new RulesDialog(new Point(_nativeWidth, _nativeHeight));
 		_settingsButton = new SettingsButton(new Point(430, 20));
 		_settingsDialog = new SettingsDialog(new Point(_nativeWidth, _nativeHeight));
+		_creditsButton = new CreditsButton(new Point(635, 20));
+		_creditsDialog = new CreditsDialog(new Point(_nativeWidth, _nativeHeight));
 		_winDialog = new WinDialog(new Point(_nativeWidth, _nativeHeight));
 	}
 
@@ -120,6 +124,15 @@ public class MainGame : Game
 			return;
 		}
 
+		if (_creditsDialog.IsOpen)
+		{
+			if (backPressed)
+				_creditsDialog.Close();
+			else
+				_creditsDialog.Update(gameTime);
+			return;
+		}
+
 		if (_winDialog.IsOpen)
 		{
 			if (_winDialog.Update())
@@ -139,6 +152,8 @@ public class MainGame : Game
 			_rulesDialog.Show();
 		else if (_settingsButton.Update())
 			_settingsDialog.Show();
+		else if (_creditsButton.Update())
+			_creditsDialog.Show();
 		else
 			_entityManager.Update(gameTime);
 
@@ -165,8 +180,10 @@ public class MainGame : Game
 		_resetButton.Draw(_spriteBatch);
 		_rulesButton.Draw(_spriteBatch);
 		_settingsButton.Draw(_spriteBatch);
+		_creditsButton.Draw(_spriteBatch);
 		_rulesDialog.Draw(_spriteBatch);
 		_settingsDialog.Draw(_spriteBatch);
+		_creditsDialog.Draw(_spriteBatch);
 		_resetDialog.Draw(_spriteBatch);
 		_winDialog.Draw(_spriteBatch);
 
