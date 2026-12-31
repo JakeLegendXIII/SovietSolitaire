@@ -140,7 +140,7 @@ public class MainGame : Game
 			return;
 		}
 
-		if (backPressed)
+		if (backPressed) //&& !OperatingSystem.IsBrowser())
 		{
 			Exit();
 			return;
