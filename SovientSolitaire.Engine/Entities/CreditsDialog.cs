@@ -21,7 +21,7 @@ public class CreditsDialog : IGameEntity
         "Programmer: Jake Kirkbride",
         "Music: Jake Kirkbride",
         "Artwork: Jake Kirkbride",
-        "Suit Crown Reference: Kenney Assets",
+        "Royal Crown Reference Art: Kenney Assets",
         "Sound Effects: Kenney Assets",
         "Font: ChevyRay's Pixel Font Megapack"
     ];
