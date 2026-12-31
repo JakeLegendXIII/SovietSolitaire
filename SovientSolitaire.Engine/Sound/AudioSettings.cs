@@ -6,7 +6,7 @@ namespace SovietSolitaire.Engine.Sound;
 
 public static class AudioSettings
 {
-    public const float DefaultVolume = 0.3f;
+    public const float DefaultVolume = 0.2f;
 
     private static float _sfxVolume = DefaultVolume;
     private static float _musicVolume = DefaultVolume;
