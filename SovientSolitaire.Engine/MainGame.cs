@@ -159,7 +159,8 @@ public class MainGame : Game
 
 		if (_entityManager.HasWon)
 		{
-			Window.Title = "Soviet Solitaire — You won!";
+			AudioSettings.PlaySfx(AssetManager.Win);
+			// Window.Title = "Soviet Solitaire — You won!";
 			_winDialog.Show();
 		}
 	}
@@ -213,7 +214,7 @@ public class MainGame : Game
 	private void ResetHand()
 	{
 		_entityManager = new EntityManager();
-		Window.Title = "Soviet Solitaire";
+		// Window.Title = "Soviet Solitaire";
 	}
 
 	private void OnClientSizeChanged(object sender, EventArgs e)

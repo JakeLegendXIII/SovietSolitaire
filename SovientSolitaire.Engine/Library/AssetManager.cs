@@ -17,6 +17,8 @@ public static class AssetManager
 	public static Texture2D TableClothBackgroundPanel { get; private set; }
 	public static SoundEffect[] CardPlaceSounds { get; private set; }
 	public static SoundEffect ConfirmationSound { get; private set; }
+	public static SoundEffect ConfirmationSound2 { get; private set; }
+	public static SoundEffect Win {  get; private set; }
 	public static SoundEffectInstance ChordJam2 { get; private set; }
 
 	public static void Load(ContentManager content)
@@ -38,6 +40,8 @@ public static class AssetManager
 			content.Load<SoundEffect>("SFX/card-place-4")
 		];
 		ConfirmationSound = content.Load<SoundEffect>("SFX/confirmation_003");
-		ChordJam2 = content.Load<SoundEffect>("Music/ChordsJam2").CreateInstance();
+        ConfirmationSound2 = content.Load<SoundEffect>("SFX/confirmation_001");
+		Win = content.Load<SoundEffect>("SFX/powerUp12");
+        ChordJam2 = content.Load<SoundEffect>("Music/ChordsJam2").CreateInstance();
 	}
 }

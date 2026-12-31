@@ -174,7 +174,7 @@ public class EntityManager : IGameEntity
 
 		if (royalSetCompleted)
 		{
-			AudioSettings.PlaySfx(AssetManager.ConfirmationSound);
+			AudioSettings.PlaySfx(AssetManager.ConfirmationSound2);
 		}
 
 		HasWon = _holdingCard is null
