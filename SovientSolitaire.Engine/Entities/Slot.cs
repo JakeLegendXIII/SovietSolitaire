@@ -16,6 +16,7 @@ public class Slot : IGameEntity
 
 	private Point _position;
 	private int _cardWidth;
+	private int _minDropBottom;
 	private readonly List<Card> _cards = new();
 
 	public int CardCount => _cards.Count;
@@ -38,13 +39,21 @@ public class Slot : IGameEntity
 		}
 	}
 	public Rectangle Bounds => new Rectangle(_position.X, _position.Y, _cardWidth, CardHeight);
-	public Rectangle DropBounds => new Rectangle(_position.X, _position.Y, _cardWidth,
-		CardHeight + (_cards.Count > 0 ? (_cards.Count - 1) * StackOffset : 0));
+	public Rectangle DropBounds
+	{
+		get
+		{
+			int nextCardBottom = _position.Y + CardHeight + (_cards.Count * StackOffset);
+			int dropBottom = Math.Max(nextCardBottom, _minDropBottom);
+			return new Rectangle(_position.X, _position.Y, _cardWidth, dropBottom - _position.Y);
+		}
+	}
 
-	public Slot(Point position, int cardWidth)
+	public Slot(Point position, int cardWidth, int minDropBottom = 0)
 	{
 		_position = position;
 		_cardWidth = cardWidth;
+		_minDropBottom = minDropBottom;
 	}
 
     public void Draw(SpriteBatch spriteBatch)

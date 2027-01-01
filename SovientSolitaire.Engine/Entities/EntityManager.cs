@@ -62,11 +62,12 @@ public class EntityManager : IGameEntity
 
 		int startX = SideMargin;
 		int slotY = (ScreenHeight / 2) - 100;
+		int playAreaBottom = ScreenHeight - PlayAreaBottomMargin;
 
 		for (int i = 0; i < SlotCount; i++)
 		{
 			int slotX = startX + (i * (cardWidth + SlotPadding));
-			_slots.Add(new Slot(new Point(slotX, slotY), cardWidth));
+			_slots.Add(new Slot(new Point(slotX, slotY), cardWidth, playAreaBottom));
 		}
 
 		InitializePlayAreaBackgrounds();
@@ -281,19 +282,41 @@ public class EntityManager : IGameEntity
 	private void FinishDrag(Point mousePosition)
 	{
 		Slot destination = _dragSource;
-		bool moveToHoldingSlot = InputManager.IsMouseInViewport
-			&& _deck.Bounds.Contains(mousePosition)
-			&& _holdingCard is null && _draggedCards.Count == 1;
+		bool moveToHoldingSlot = false;
 
-		if (!moveToHoldingSlot && InputManager.IsMouseInViewport)
+		if (InputManager.IsActive)
 		{
+			Rectangle draggedCardBounds = new Rectangle(
+				mousePosition - _dragOffset,
+				_draggedCards[0].Bounds.Size);
+
+			int bestOverlapArea = 0;
+
+			if (_holdingCard is null && _draggedCards.Count == 1)
+			{
+				int holdingOverlap = GetIntersectionArea(draggedCardBounds, _deck.Bounds);
+				if (holdingOverlap > bestOverlapArea)
+				{
+					bestOverlapArea = holdingOverlap;
+					moveToHoldingSlot = true;
+					destination = null;
+				}
+			}
+
 			foreach (var slot in _slots)
 			{
-				if (!slot.IsRoyalSetComplete && slot.DropBounds.Contains(mousePosition)
-					&& (slot == _dragSource || _draggedCards[0].CanPlaceOn(slot.BottomCard)))
+				if (slot.IsRoyalSetComplete)
+					continue;
+
+				if (slot != _dragSource && !_draggedCards[0].CanPlaceOn(slot.BottomCard))
+					continue;
+
+				int overlapArea = GetIntersectionArea(draggedCardBounds, slot.DropBounds);
+				if (overlapArea > bestOverlapArea)
 				{
+					bestOverlapArea = overlapArea;
 					destination = slot;
-					break;
+					moveToHoldingSlot = false;
 				}
 			}
 		}
@@ -326,6 +349,12 @@ public class EntityManager : IGameEntity
 
 		_draggedCards = null;
 		_dragSource = null;
+	}
+
+	private static int GetIntersectionArea(Rectangle a, Rectangle b)
+	{
+		Rectangle intersection = Rectangle.Intersect(a, b);
+		return intersection.Width * intersection.Height;
 	}
 
 	private static void PlayCardPlaceSound()

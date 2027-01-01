@@ -16,6 +16,7 @@ public static class InputManager
 	private static bool _wasActive;
 
 	public static InputStates CurrentInputState { get; set; }
+	public static bool IsActive => _isActive;
 	public static bool IsMouseInViewport => _isActive && _scale > 0 && _renderTarget.Contains(mouseState.Position);
 
 	public static void Update(Rectangle renderTarget, float scale, bool isActive = true)
